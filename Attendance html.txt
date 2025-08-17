@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Attendance</title>
+</head>
+<body>
+  <h2>Mark Attendance</h2>
+  <button onclick="markAttendance('IN')">Check-IN</button>
+  <button onclick="markAttendance('OUT')">Check-OUT</button>
+
+  <script>
+    function markAttendance(status) {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(function(pos) {
+          var data = {
+            name: prompt("Enter your name:"), // temporary input (later login system banega)
+            status: status,
+            lat: pos.coords.latitude,
+            long: pos.coords.longitude
+          };
+
+          fetch("PASTE_YOUR_SCRIPT_URL_HERE", {
+            method: "POST",
+            body: JSON.stringify(data)
+          }).then(res => alert("Attendance Marked!"));
+        });
+      } else {
+        alert("Location not supported");
+      }
+    }
+  </script>
+</body>
+</html>
